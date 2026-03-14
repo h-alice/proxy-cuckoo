@@ -12,8 +12,6 @@ tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 
 [profile.release]
-opt-level = "z"
+opt-level = "s"
 lto = true
-codegen-units = 1
-panic = "abort"
 strip = true
