@@ -1,0 +1,15 @@
+services:
+  proxy:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DOWNSTREAM_BASE=http://downstream:80
+      - TARGET_ACCEPT_ENCODING=blob
+    depends_on:
+      - downstream
+
+  downstream:
+    image: ealen/echo-server
+    ports:
+      - "8080:80"
